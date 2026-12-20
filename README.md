@@ -2,6 +2,10 @@
 
 Terminal para Windows com visual cyberpunk HUD, feito em Electron, xterm.js e node-pty. Roda o PowerShell com prompt, cores e fonte próprios, sem precisar do Oh My Posh.
 
+![Cyber Terminal aberto, com o prompt e dois comandos](docs/terminal.png)
+
+![Duas abas abertas](docs/abas.png)
+
 ## Instalar
 
 Abra o `CyberTerminal-Setup-<versão>.exe`. A instalação é só para o usuário atual e não pede administrador.
