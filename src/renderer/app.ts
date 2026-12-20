@@ -56,6 +56,30 @@ function ativar(aba: Aba): void {
 const limparTitulo = (t: string): string =>
   t.replace(/[◢◤]|\/\//g, '').replace(/^.*\\(powershell)\.exe$/i, '$1').trim();
 
+/** Como no console do Windows: selecionar com o botão esquerdo copia, clicar com o direito cola. */
+function ligarMouse(caixa: HTMLDivElement, term: Terminal): void {
+  caixa.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    // no window: o arrasto pode terminar fora do terminal; o timeout espera o xterm fechar a seleção
+    window.addEventListener(
+      'mouseup',
+      () => setTimeout(() => term.hasSelection() && api.clipboard.escrever(term.getSelection())),
+      { once: true },
+    );
+  });
+  caixa.addEventListener(
+    'contextmenu',
+    (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      term.clearSelection();
+      void api.clipboard.ler().then((texto) => term.paste(texto));
+      term.focus();
+    },
+    true,
+  );
+}
+
 async function novaAba(): Promise<void> {
   const caixa = document.createElement('div');
   caixa.className = 'term';
@@ -67,6 +91,7 @@ async function novaAba(): Promise<void> {
     fontFamily: '"CyberTerm NF", "CaskaydiaCove NF", "CaskaydiaCove Nerd Font", Consolas, monospace',
     fontSize: 14,
     cursorBlink: true,
+    rightClickSelectsWord: false,
     cursorStyle: 'block',
     scrollback: 5000,
     overviewRuler: { width: 9 }, // largura da barra de rolagem
@@ -74,6 +99,7 @@ async function novaAba(): Promise<void> {
   const fit = new FitAddon();
   term.loadAddon(fit);
   term.open(caixa);
+  ligarMouse(caixa, term);
   fit.fit();
 
   const id = await api.pty.create(term.cols, term.rows);

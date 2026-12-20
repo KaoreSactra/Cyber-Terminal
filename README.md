@@ -20,6 +20,10 @@ No botão direito de uma pasta, ou do fundo dela (no Windows 11, em **Mostrar ma
 - **Abrir no Terminal**: abre o Cyber Terminal naquela pasta.
 - **Clonar aqui**: copie antes o link SSH ou HTTPS do repositório. Numa pasta vazia, os arquivos vão direto para ela; numa pasta com arquivos, o Git cria uma subpasta com o nome do repositório.
 
+### Mouse
+
+Selecionar um texto com o botão esquerdo já copia. O botão direito cola.
+
 ### Atalhos
 
 | Tecla | Ação |
