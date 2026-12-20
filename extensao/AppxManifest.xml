@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pacote esparso: dá ao Cyber Terminal uma identidade para entrar no menu do Windows 11.
+     Os caminhos são relativos à pasta do projeto (ExternalLocation). -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+  IgnorableNamespaces="uap uap10 rescap com desktop4 desktop5">
+
+  <Identity Name="Gus.CyberTerminal" Publisher="CN=Gus" Version="0.1.4.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Cyber Terminal</DisplayName>
+    <PublisherDisplayName>Gus</PublisherDisplayName>
+    <Logo>assets\icone.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+  </Properties>
+  <Resources>
+    <Resource Language="pt-br" />
+  </Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26300.0" />
+  </Dependencies>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+
+  <Applications>
+    <Application Id="CyberTerminal" Executable="node_modules\electron\dist\electron.exe"
+                 uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
+      <uap:VisualElements DisplayName="Cyber Terminal" Description="Cyber Terminal" BackgroundColor="transparent"
+                          Square150x150Logo="assets\icone.png" Square44x44Logo="assets\icone.png" AppListEntry="none" />
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="Cyber Terminal menu">
+              <com:Class Id="8F3C2A61-5D4E-4B7A-9C1E-2A6F0D9B7E53" Path="extensao\pacote\CyberTerminalShell.comhost.dll" ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type="Directory">
+              <desktop5:Verb Id="AbrirCyberTerminal" Clsid="8F3C2A61-5D4E-4B7A-9C1E-2A6F0D9B7E53" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type="Directory\Background">
+              <desktop5:Verb Id="AbrirCyberTerminal" Clsid="8F3C2A61-5D4E-4B7A-9C1E-2A6F0D9B7E53" />
+            </desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

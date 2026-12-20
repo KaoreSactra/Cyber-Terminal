@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Cyber Terminal</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="brilho">
+    <div id="moldura">
+      <div id="interior">
+        <header id="barra">
+          <div id="logo" data-texto="CYBER.TERMINAL">CYBER.TERMINAL</div>
+          <nav id="abas" aria-label="Abas"></nav>
+          <button id="nova" title="Nova aba (Ctrl+Shift+T)">+</button>
+          <div id="arraste"></div>
+          <time id="relogio"></time>
+          <div id="controles">
+            <button id="min" title="Minimizar" aria-label="Minimizar">—</button>
+            <button id="max" title="Maximizar" aria-label="Maximizar">□</button>
+            <button id="fechar" title="Fechar" aria-label="Fechar">✕</button>
+          </div>
+        </header>
+
+        <main id="terminais"></main>
+
+        <footer id="rodape">
+          <span class="riscos" aria-hidden="true"></span>
+          <span id="estado">// sessão ativa</span>
+        </footer>
+        <div id="varredura" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div id="alca" title="Arraste para redimensionar"></div>
+  <div id="boot" aria-hidden="true"><pre></pre></div>
+  <script src="app.js"></script>
+</body>
+</html>

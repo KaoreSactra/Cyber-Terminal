@@ -1,0 +1,118 @@
+@font-face { font-family: "CyberTerm NF"; src: url("../../assets/fonts/CaskaydiaCoveNerdFont-Regular.ttf"); }
+@font-face { font-family: "CyberTerm NF"; font-weight: 700; src: url("../../assets/fonts/CaskaydiaCoveNerdFont-Bold.ttf"); }
+/* Pincelada, estilo E (Cyberpunk HUD) */
+:root {
+  color-scheme: dark;
+  --bg: #0a0414;
+  --field: #1b1030;
+  --fg: #e6fbff;
+  --cyan: #19e6ff;
+  --yellow: #fcee0a;
+  --pink: #ff2d78;
+  --purple: #8214be;
+  --ink: #050505;
+  --mono: "CyberTerm NF", "CaskaydiaCove NF", "CaskaydiaCove Nerd Font", Consolas, monospace;
+  --cut: 26px;
+  --forma: polygon(var(--cut) 0, 62% 0, calc(62% + 10px) 8px, calc(100% - var(--cut)) 8px, 100% calc(var(--cut) + 8px),
+    100% calc(100% - var(--cut) * 2), calc(100% - 8px) calc(100% - var(--cut) * 2 + 8px), calc(100% - 8px) calc(100% - var(--cut)),
+    calc(100% - var(--cut) - 8px) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: transparent; font: 13px var(--mono); color: var(--fg); user-select: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+/* o brilho fica no pai porque clip-path corta sombras */
+#brilho { position: fixed; inset: 8px; filter: drop-shadow(0 0 6px rgb(255 45 120 / .75)); }
+#moldura { height: 100%; padding: 2px; background: var(--pink); clip-path: var(--forma); }
+#interior {
+  position: relative; height: 100%; display: flex; flex-direction: column; clip-path: var(--forma);
+  background:
+    radial-gradient(60% 55% at 0 0, rgb(130 20 190 / .32), transparent 70%),
+    radial-gradient(45% 45% at 100% 0, rgb(255 45 120 / .16), transparent 70%),
+    radial-gradient(60% 50% at 55% 100%, rgb(25 230 255 / .14), transparent 70%),
+    var(--bg);
+}
+#varredura { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / .18) 2px 4px); }
+#varredura::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 90px; top: -90px;
+  background: linear-gradient(transparent, rgb(25 230 255 / .07), transparent);
+  animation: feixe 7s linear infinite;
+}
+@keyframes feixe { to { top: 100%; } }
+
+/* barra */
+#barra { position: relative; display: flex; align-items: stretch; height: 34px; margin: 8px 14px 0 var(--cut); gap: 4px; -webkit-app-region: drag; }
+#barra button, #abas { -webkit-app-region: no-drag; }
+#arraste { flex: 1; }
+#logo {
+  position: relative; display: flex; align-items: center; padding: 0 22px 0 12px; font-weight: 700; letter-spacing: .08em;
+  color: var(--ink); background: var(--yellow); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+#logo::before, #logo::after { content: attr(data-texto); position: absolute; left: 12px; opacity: 0; }
+#logo::before { color: var(--cyan); animation: falha-a 4.5s steps(1) infinite; }
+#logo::after { color: var(--pink); animation: falha-b 4.5s steps(1) infinite; }
+@keyframes falha-a {
+  0%, 92% { opacity: 0; }
+  93% { opacity: 1; transform: translateX(-3px); clip-path: inset(10% 0 55% 0); }
+  96% { opacity: 1; transform: translateX(2px); clip-path: inset(60% 0 10% 0); }
+  98% { opacity: 0; }
+}
+@keyframes falha-b {
+  0%, 92% { opacity: 0; }
+  93% { opacity: 1; transform: translateX(3px); clip-path: inset(55% 0 15% 0); }
+  96% { opacity: 1; transform: translateX(-2px); clip-path: inset(15% 0 60% 0); }
+  98% { opacity: 0; }
+}
+
+#abas { display: flex; gap: 2px; min-width: 0; overflow: hidden; }
+.aba {
+  display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 240px; padding: 0 12px 0 20px;
+  color: var(--cyan); background: var(--field); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.aba-titulo { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-transform: uppercase; font-weight: 700; }
+.aba-x { opacity: .6; padding: 0 8px 0 2px; }
+.aba:hover { background: var(--pink); color: var(--ink); animation: tranco .18s steps(2); }
+.aba.ativa { background: var(--yellow); color: var(--ink); }
+@keyframes tranco { 33% { transform: translateX(-2px); } 66% { transform: translateX(2px); } }
+
+#nova { padding: 0 10px; color: var(--cyan); }
+#nova:hover { background: var(--cyan); color: var(--ink); }
+#relogio { display: flex; align-items: center; color: var(--cyan); padding: 0 8px; white-space: nowrap; }
+#controles { display: flex; }
+#controles button { width: 38px; }
+#min { color: var(--cyan); } #max { color: var(--yellow); } #fechar { color: var(--pink); }
+#min:hover { background: var(--cyan); color: var(--ink); }
+#max:hover { background: var(--yellow); color: var(--ink); }
+#fechar:hover { background: var(--pink); color: var(--ink); }
+
+/* terminal */
+#terminais { position: relative; flex: 1; min-height: 0; margin: 10px 18px 4px; }
+.term { position: absolute; inset: 0; visibility: hidden; user-select: text; }
+.term.ativa { visibility: visible; }
+.xterm .xterm-viewport, .xterm .xterm-scrollable-element { background-color: transparent !important; }
+/* esconde a barra nativa do Windows; a rolagem é a do próprio xterm */
+.xterm .xterm-viewport { overflow: hidden !important; }
+.xterm .xterm-scrollable-element > .scrollbar.vertical { border-left: 1px solid rgb(255 45 120 / .3); }
+.xterm .xterm-scrollable-element > .scrollbar.vertical > .slider {
+  clip-path: polygon(0 6px, 100% 0, 100% calc(100% - 6px), 0 100%);
+}
+
+#rodape { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 0 var(--cut) 8px; font-size: 11px; color: var(--cyan); }
+.riscos { width: 120px; height: 8px; background: repeating-linear-gradient(115deg, var(--yellow) 0 6px, transparent 6px 12px); }
+
+#alca { position: fixed; right: 8px; bottom: 8px; width: 30px; height: 30px; cursor: nwse-resize; background: var(--cyan); clip-path: polygon(100% 0, 100% 12%, 12% 100%, 0 100%); }
+
+#boot { position: fixed; inset: 10px; display: flex; align-items: center; justify-content: center; background: var(--bg); clip-path: var(--forma); color: var(--cyan); }
+#boot pre { font: 14px/1.7 var(--mono); }
+
+/* maximizada: sem recortes */
+body.maximizada { --cut: 0px; }
+body.maximizada #brilho { inset: 0; }
+body.maximizada #alca { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  #boot { display: none; }
+}
